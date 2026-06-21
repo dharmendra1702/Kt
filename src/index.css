@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --copper: 227 162 99;
+  --signal: 87 224 201;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #070a09;
+  color: #ecefea;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(227, 162, 99, 0.35);
+  color: #ecefea;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070a09;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e3a263, #57e0c9);
+  border-radius: 4px;
+}
+
+/* Keyboard focus visibility */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #57e0c9;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.font-display {
+  font-family: "Syne", sans-serif;
+}
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Trace divider */
+.trace-line {
+  background: linear-gradient(90deg, transparent, rgba(227, 162, 99, 0.6), rgba(87, 224, 201, 0.6), transparent);
+  height: 1px;
+}
+
+/* Solder-pad dot */
+.pad-dot {
+  box-shadow: 0 0 0 3px rgba(227, 162, 99, 0.15);
+}
+
+/* Circuit card surface */
+.chip-surface {
+  background: linear-gradient(155deg, #0e1714 0%, #0a100d 100%);
+  border: 1px solid rgba(227, 162, 99, 0.18);
+  position: relative;
+}
+.chip-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glow-copper {
+  box-shadow: 0 0 24px -4px rgba(227, 162, 99, 0.35);
+}
+.glow-signal {
+  box-shadow: 0 0 24px -4px rgba(87, 224, 201, 0.35);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #e3a263 10%, #57e0c9 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
